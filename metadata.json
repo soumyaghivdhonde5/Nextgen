@@ -1,0 +1,6 @@
+{
+  "name": "NextGen Cargo & Logistics",
+  "description": "End-to-end 3PL warehousing, FTL, PTL, air, and ocean freight solutions across India with real-time waybill tracking and online freight booking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

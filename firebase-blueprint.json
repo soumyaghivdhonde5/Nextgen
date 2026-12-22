@@ -1,0 +1,437 @@
+{
+  "entities": {
+    "Shipment": {
+      "title": "Shipment",
+      "description": "Public non-PII tracking record for an active or completed freight shipment.",
+      "type": "object",
+      "properties": {
+        "trackingId": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique waybill tracking identifier (e.g., NGC-2026-4081)."
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the shipper who created the booking."
+        },
+        "serviceType": {
+          "type": "string",
+          "enum": ["3PL", "FTL", "PTL", "AIR", "OCEAN", "COLD_CHAIN"],
+          "description": "Freight service modality."
+        },
+        "originCity": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "destinationCity": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "currentLocation": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "status": {
+          "type": "string",
+          "enum": ["booked", "picked_up", "in_transit", "customs_hub", "out_for_delivery", "delivered", "cancelled"]
+        },
+        "weightKg": {
+          "type": "number",
+          "description": "Gross consignment weight in kilograms."
+        },
+        "packages": {
+          "type": "number",
+          "description": "Number of pallets, crates, or cartons."
+        },
+        "cargoDescription": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 240
+        },
+        "etaDate": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 40
+        },
+        "vehicleRef": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "progressPct": {
+          "type": "number",
+          "description": "Transit completion percentage between 0 and 100."
+        },
+        "checkpoints": {
+          "type": "array",
+          "description": "Bounded timeline of up to 10 transit checkpoint objects."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "trackingId",
+        "ownerId",
+        "serviceType",
+        "originCity",
+        "destinationCity",
+        "currentLocation",
+        "status",
+        "weightKg",
+        "packages",
+        "cargoDescription",
+        "etaDate",
+        "vehicleRef",
+        "progressPct",
+        "checkpoints",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Private freight booking record containing shipper PII and commercial estimate.",
+      "type": "object",
+      "properties": {
+        "bookingId": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "trackingId": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "serviceType": {
+          "type": "string",
+          "enum": ["3PL", "FTL", "PTL", "AIR", "OCEAN", "COLD_CHAIN"]
+        },
+        "originCity": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "destinationCity": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "pickupAddress": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 240
+        },
+        "deliveryAddress": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 240
+        },
+        "pickupDate": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 40
+        },
+        "contactName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "contactEmail": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 120
+        },
+        "contactPhone": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 32
+        },
+        "companyName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "weightKg": {
+          "type": "number"
+        },
+        "packages": {
+          "type": "number"
+        },
+        "dimensions": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "specialNotes": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "insuranceOptIn": {
+          "type": "boolean"
+        },
+        "estimatedCostInr": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["booked", "picked_up", "in_transit", "customs_hub", "out_for_delivery", "delivered", "cancelled"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "bookingId",
+        "trackingId",
+        "ownerId",
+        "serviceType",
+        "originCity",
+        "destinationCity",
+        "pickupAddress",
+        "deliveryAddress",
+        "pickupDate",
+        "contactName",
+        "contactEmail",
+        "contactPhone",
+        "companyName",
+        "weightKg",
+        "packages",
+        "estimatedCostInr",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Enquiry": {
+      "title": "Enquiry",
+      "description": "Customer quote requests, contact inquiries, and career applications.",
+      "type": "object",
+      "properties": {
+        "enquiryId": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "type": {
+          "type": "string",
+          "enum": ["quote", "contact", "career"]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 32
+        },
+        "companyName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "serviceType": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "loadWeightTonnes": {
+          "type": "number"
+        },
+        "roleApplied": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "message": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 1000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "reviewed", "resolved"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "enquiryId",
+        "ownerId",
+        "type",
+        "name",
+        "email",
+        "phone",
+        "message",
+        "status",
+        "createdAt"
+      ]
+    },
+    "Quote": {
+      "title": "Quote",
+      "description": "Free quote request submitted from the website, linked to its Firebase Storage archive and optional customer attachment.",
+      "type": "object",
+      "properties": {
+        "quoteId": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "phoneNumber": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 32
+        },
+        "emailAddress": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 120
+        },
+        "pickupLocation": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 200
+        },
+        "deliveryLocation": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 200
+        },
+        "serviceType": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "goodsDescription": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 400
+        },
+        "additionalRequirements": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "attachmentName": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "storagePath": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "storageUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "attachmentStoragePath": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "attachmentStorageUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "reviewed", "quoted", "closed"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "quoteId",
+        "ownerId",
+        "customerName",
+        "phoneNumber",
+        "emailAddress",
+        "pickupLocation",
+        "deliveryLocation",
+        "serviceType",
+        "goodsDescription",
+        "status",
+        "createdAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Server-managed administrator role marker keyed by user UID.",
+      "type": "object",
+      "properties": {
+        "active": {
+          "type": "boolean"
+        }
+      },
+      "required": ["active"]
+    }
+  },
+  "firestore": {
+    "/shipments/{trackingId}": {
+      "schema": { "$ref": "#/entities/Shipment" },
+      "description": "Non-PII operational tracking documents readable via exact trackingId lookup."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Private freight booking documents containing shipper contact PII."
+    },
+    "/enquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/Enquiry" },
+      "description": "Private quote, contact, and career inquiry documents."
+    },
+    "/quotes/{quoteId}": {
+      "schema": { "$ref": "#/entities/Quote" },
+      "description": "Private Get a Free Quote records with Firebase Storage archive and optional file links."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Read-only admin membership records."
+    }
+  }
+}
